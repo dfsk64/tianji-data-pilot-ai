@@ -1,7 +1,13 @@
 import { HttpException, HttpStatus } from "@nestjs/common";
 
 export class UserDomainException extends HttpException {
-    constructor(code: number, message: string) {
+
+    code!: string;
+    message!: string;
+
+    constructor(code: string, message: string) {
         super({ code, message }, HttpStatus.OK);
+        this.code = code;
+        this.message = message;        
     }
 }

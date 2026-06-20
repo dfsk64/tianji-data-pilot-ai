@@ -16,14 +16,14 @@ export class UserDomainService implements IUserDomainService {
 
     async getUserInfo(username: string): Promise<UserInfo> {
         const entity  = await this.userRepository.findOneByUsername(username);
-        if (entity == null) {
+        if (!entity) {
             throw new UserDomainException(BizCodeEnum.USER_DOMAIN_NOT_FOUND, "用户名不存在");
         }
         return new UserInfo(entity.id, entity.username, entity.email);
     }
 
     async save(userInfo: UserInfo) : Promise<boolean>{
-        if (userInfo == null) {
+        if (!userInfo) {
             throw new UserDomainException(BizCodeEnum.USER_DOMAIN_NOT_FOUND, "用户信息不存在");
         }
 
