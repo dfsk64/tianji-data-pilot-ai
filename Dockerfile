@@ -1,5 +1,5 @@
-# 使用 Node 24
-FROM node:24
+# 使用 Node 20
+FROM node:20
 
 # 安装git
 RUN apk update && apk add git
