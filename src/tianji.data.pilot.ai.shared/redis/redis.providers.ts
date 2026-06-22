@@ -42,7 +42,6 @@ export const redisProvider = {
         });
 
       // helpful debug logs
-      const mode = clusterNodes.length ? "cluster" : "single";
       if (clusterNodes.length) {
         console.info("Redis client mode=cluster, nodes=", JSON.stringify(clusterNodes));
       } else {
